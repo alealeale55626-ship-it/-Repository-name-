@@ -1,0 +1,3449 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#7655d9">
+<title>not today · Tu espacio de organización</title>
+
+<style>
+/* ==========================================================
+   NOT TODAY — FASE 1
+   Todos los estilos están incluidos en este archivo.
+   ========================================================== */
+
+/* 1. COLORES Y VARIABLES */
+
+:root {
+    color-scheme: light;
+
+    --bg: #f7f6fb;
+    --surface: #ffffff;
+    --soft: #f1eef9;
+    --text: #242036;
+    --muted: #706b80;
+    --line: #e9e5f0;
+
+    --primary: #6941c6;
+    --primary-soft: #eee7ff;
+    --primary-text: #6036b5;
+
+    --green: #17775b;
+    --green-soft: #e2f7ee;
+    --orange: #a15013;
+    --orange-soft: #fff0df;
+    --red: #b32d4c;
+    --red-soft: #ffe7ee;
+
+    --shadow: 0 8px 30px rgba(57,36,99,.055);
+    --radius: 22px;
+    --sidebar: 242px;
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --bg: #151421;
+    --surface: #201e30;
+    --soft: #2d2940;
+    --text: #f4f1fc;
+    --muted: #b9b2cc;
+    --line: #39344c;
+
+    --primary: #a98afd;
+    --primary-soft: #382d56;
+    --primary-text: #cfbaff;
+
+    --green: #83e4be;
+    --green-soft: #183c35;
+    --orange: #ffc393;
+    --orange-soft: #483024;
+    --red: #ff9db4;
+    --red-soft: #492536;
+
+    --shadow: 0 8px 30px rgba(0,0,0,.15);
+}
+
+/* 2. ESTILOS GENERALES */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    color: inherit;
+    background: none;
+    transition: background .18s, transform .18s, opacity .18s;
+}
+
+button:active {
+    transform: scale(.97);
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 4px;
+}
+
+h1, h2, h3, p {
+    margin: 0;
+}
+
+h1 {
+    font-size: clamp(25px, 4vw, 34px);
+    line-height: 1.2;
+    letter-spacing: -1px;
+}
+
+h2 {
+    font-size: 19px;
+    letter-spacing: -.4px;
+}
+
+h3 {
+    font-size: 16px;
+}
+
+small, .muted {
+    color: var(--muted);
+}
+
+small {
+    font-size: 13px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.wrap {
+    overflow-wrap: anywhere;
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.between {
+    justify-content: space-between;
+}
+
+.flexible {
+    flex: 1;
+    min-width: 0;
+}
+
+.stack {
+    display: grid;
+    gap: 17px;
+}
+
+.space {
+    margin-top: 20px;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 9px;
+}
+
+/* 3. BOTONES */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 44px;
+    padding: 11px 17px;
+    border-radius: 13px;
+    font-size: 14px;
+    font-weight: 600;
+    background: var(--soft);
+}
+
+.btn:hover {
+    opacity: .86;
+}
+
+.btn.primary {
+    color: white;
+    background: linear-gradient(120deg,#7043d2,#9058da);
+    box-shadow: 0 5px 14px #7655d926;
+}
+
+.btn.danger {
+    color: var(--red);
+    background: var(--red-soft);
+}
+
+.btn.ghost {
+    color: var(--primary-text);
+    background: var(--primary-soft);
+}
+
+.icon-btn {
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 12px;
+    font-size: 20px;
+}
+
+.icon-btn:hover {
+    background: var(--soft);
+}
+
+/* 4. BARRA LATERAL */
+
+.sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: var(--sidebar);
+    padding: 30px 19px;
+    border-right: 1px solid var(--line);
+    background: var(--surface);
+    display: flex;
+    flex-direction: column;
+    z-index: 10;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -1.2px;
+}
+
+.logo {
+    width: 43px;
+    height: 43px;
+    border-radius: 15px;
+    background: linear-gradient(145deg,#7544db,#e375ad,#ffb380);
+    display: grid;
+    place-items: center;
+    color: white;
+    box-shadow: 0 5px 16px #b765bd40;
+}
+
+.logo svg {
+    width: 28px;
+    height: 28px;
+}
+
+.nav-label {
+    margin: 38px 14px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 1.5px;
+}
+
+nav {
+    display: grid;
+    gap: 7px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-height: 49px;
+    color: var(--muted);
+    font-weight: 600;
+    border-radius: 14px;
+    text-align: left;
+    padding: 12px 15px;
+}
+
+.nav-item:hover {
+    background: var(--soft);
+}
+
+.nav-item.active {
+    background: var(--primary-soft);
+    color: var(--primary-text);
+}
+
+.nav-item svg {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding: 16px;
+    border-radius: 17px;
+    background: var(--soft);
+    font-size: 13px;
+}
+
+.sidebar-bottom p {
+    margin-top: 6px;
+}
+
+.mobile-brand {
+    display: none;
+}
+
+/* 5. CONTENIDO PRINCIPAL */
+
+main {
+    margin-left: var(--sidebar);
+    padding: 38px clamp(20px,4vw,65px) 65px;
+}
+
+.container {
+    max-width: 1210px;
+    margin: auto;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 28px;
+}
+
+.topbar p {
+    margin-top: 6px;
+    color: var(--muted);
+}
+
+.card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    padding: 23px;
+    box-shadow: var(--shadow);
+    min-width: 0;
+}
+
+.card-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.page {
+    animation: appear .25s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: .5;
+        transform: translateY(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 6. TARJETA DE BIENVENIDA */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 22px;
+    border-radius: 28px;
+    padding: 34px;
+    color: white;
+    background: linear-gradient(115deg,#5938b7 0%,#8949bb 55%,#ce6695 100%);
+    box-shadow: 0 12px 30px #8951d429;
+}
+
+.hero::before,
+.hero::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    border-radius: 50%;
+}
+
+.hero::before {
+    width: 320px;
+    height: 320px;
+    top: -190px;
+    right: -35px;
+    background: linear-gradient(#ffc28c,#ffac8590);
+}
+
+.hero::after {
+    width: 480px;
+    height: 180px;
+    bottom: -98px;
+    right: -40px;
+    background: #ffc1cf30;
+    transform: rotate(-13deg);
+}
+
+.hero h2 {
+    font-size: clamp(25px,3vw,33px);
+    line-height: 1.25;
+    margin: 8px 0;
+    letter-spacing: -.8px;
+}
+
+.hero p {
+    max-width: 440px;
+}
+
+.hero-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.hero .btn {
+    background: white;
+    color: #6035b5;
+    margin-top: 22px;
+}
+
+.ring {
+    --progress: 0%;
+    width: 136px;
+    height: 136px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: conic-gradient(white var(--progress),#ffffff35 0);
+}
+
+.ring-inner {
+    width: 116px;
+    height: 116px;
+    background: #8748b1;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.ring-inner strong {
+    font-size: 30px;
+}
+
+.ring-inner span {
+    font-size: 12px;
+}
+
+/* 7. ESTADÍSTICAS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 17px;
+    margin: 22px 0;
+}
+
+.stat {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 15px;
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+    background: var(--primary-soft);
+    color: var(--primary-text);
+    flex-shrink: 0;
+}
+
+.stat strong {
+    display: block;
+    font-size: 26px;
+    line-height: 1.25;
+    letter-spacing: -.8px;
+}
+
+.stat.green .stat-icon {
+    color: var(--green);
+    background: var(--green-soft);
+}
+
+.stat.orange .stat-icon {
+    color: var(--orange);
+    background: var(--orange-soft);
+}
+
+.columns {
+    display: grid;
+    grid-template-columns: minmax(0,1.25fr) minmax(0,1fr);
+    gap: 20px;
+    align-items: start;
+}
+
+/* 8. TAREAS Y OBLIGACIONES */
+
+.task-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 17px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.task-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.task-item:first-child {
+    padding-top: 4px;
+}
+
+.task-title {
+    display: block;
+    font-weight: 650;
+    font-size: 16px;
+    text-align: left;
+    padding: 2px 0;
+    overflow-wrap: anywhere;
+    width: 100%;
+}
+
+.task-title:hover {
+    color: var(--primary-text);
+}
+
+.done .task-title {
+    color: var(--muted);
+    text-decoration: line-through;
+}
+
+.check {
+    width: 44px;
+    min-height: 44px;
+    margin: -7px -7px 0 -7px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+.check span {
+    width: 24px;
+    height: 24px;
+    border-radius: 9px;
+    border: 2px solid var(--line);
+    display: grid;
+    place-items: center;
+    color: transparent;
+    font-size: 14px;
+}
+
+.check:hover span {
+    border-color: var(--primary);
+}
+
+.done .check span {
+    color: white;
+    background: #238566;
+    border-color: #238566;
+}
+
+.meta {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 8px;
+}
+
+.tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 9px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    max-width: 100%;
+    background: var(--soft);
+    color: var(--muted);
+}
+
+.tag.purple {
+    background: var(--primary-soft);
+    color: var(--primary-text);
+}
+
+.tag.green {
+    background: var(--green-soft);
+    color: var(--green);
+}
+
+.tag.red {
+    background: var(--red-soft);
+    color: var(--red);
+}
+
+.tag.orange {
+    background: var(--orange-soft);
+    color: var(--orange);
+}
+
+.task-note {
+    white-space: pre-wrap;
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 12px;
+    overflow-wrap: anywhere;
+}
+
+.sub-list {
+    display: grid;
+    margin-top: 10px;
+    gap: 5px;
+}
+
+.sub-check {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    font-size: 14px;
+    min-height: 36px;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+}
+
+input[type="checkbox"] {
+    width: 19px;
+    height: 19px;
+    accent-color: var(--primary);
+    flex-shrink: 0;
+}
+
+.schedule-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.schedule-item:last-child {
+    border-bottom: none;
+}
+
+.schedule-line {
+    width: 5px;
+    min-height: 48px;
+    align-self: stretch;
+    border-radius: 10px;
+    background: #9263e4;
+    flex-shrink: 0;
+}
+
+.schedule-line.sleep {
+    background: #677fdc;
+}
+
+.schedule-line.free {
+    background: #4cba90;
+}
+
+.schedule-time {
+    color: var(--primary-text);
+    font-weight: 650;
+    font-size: 14px;
+}
+
+.empty {
+    padding: 35px 15px;
+    text-align: center;
+}
+
+.empty-icon {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.empty p {
+    color: var(--muted);
+    margin: 6px 0 16px;
+}
+
+.notice {
+    background: var(--orange-soft);
+    color: var(--orange);
+    border-radius: 16px;
+    padding: 15px 18px;
+    font-size: 14px;
+}
+
+.notice.error {
+    background: var(--red-soft);
+    color: var(--red);
+}
+
+.notice.info {
+    background: var(--primary-soft);
+    color: var(--primary-text);
+}
+
+/* 9. FORMULARIOS */
+
+.field {
+    display: grid;
+    gap: 7px;
+    min-width: 0;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.field small {
+    font-weight: 400;
+}
+
+input:not([type="checkbox"]),
+select,
+textarea {
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    padding: 11px 13px;
+    font-size: 16px;
+    font-weight: 400;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 95px;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--muted);
+}
+
+.grid2 {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 16px;
+}
+
+.filters {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 19px;
+}
+
+.section-line {
+    border: none;
+    border-top: 1px solid var(--line);
+    margin: 5px 0;
+}
+
+.settings-card h2 {
+    margin-bottom: 5px;
+}
+
+.days {
+    display: grid;
+    grid-template-columns: repeat(7,minmax(0,1fr));
+    gap: 6px;
+}
+
+.day {
+    position: relative;
+    cursor: pointer;
+}
+
+.day input {
+    position: absolute;
+    opacity: 0;
+}
+
+.day span {
+    display: grid;
+    place-items: center;
+    min-height: 45px;
+    border-radius: 12px;
+    background: var(--soft);
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.day input:checked + span {
+    background: var(--primary-soft);
+    color: var(--primary-text);
+    box-shadow: inset 0 0 0 2px var(--primary);
+}
+
+.day input:focus-visible + span {
+    outline: 3px solid var(--primary);
+    outline-offset: 3px;
+}
+
+/* 10. VENTANAS EMERGENTES */
+
+dialog {
+    width: min(620px, calc(100% - 24px));
+    max-height: 92dvh;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 25px;
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 20px 100px #17112645;
+    overflow: auto;
+}
+
+dialog[open] {
+    animation: appear .2s ease;
+}
+
+dialog::backdrop {
+    background: rgba(20,15,40,.48);
+    backdrop-filter: blur(4px);
+}
+
+.dialog-head {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    padding: 18px 23px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+}
+
+.dialog-body {
+    padding: 23px;
+}
+
+.dialog-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 18px 23px;
+    border-top: 1px solid var(--line);
+}
+
+.dialog-footer .danger {
+    margin-right: auto;
+}
+
+#toast {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 30;
+    padding: 15px 21px;
+    border-radius: 15px;
+    background: #30244c;
+    color: white;
+    box-shadow: 0 9px 35px #0003;
+    max-width: calc(100vw - 36px);
+    animation: appear .2s;
+}
+
+#storageWarning {
+    margin-bottom: 18px;
+}
+
+/* 11. DISEÑO PARA MÓVIL */
+
+@media (max-width: 1050px) {
+    .columns {
+        grid-template-columns: 1fr;
+    }
+
+    .stat {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+}
+
+@media (max-width: 800px) {
+    .sidebar {
+        position: fixed;
+        inset: auto 0 0;
+        width: 100%;
+        padding: 7px 6px calc(7px + env(safe-area-inset-bottom));
+        border-top: 1px solid var(--line);
+        border-right: 0;
+        background: var(--surface);
+        box-shadow: 0 -5px 25px #00000006;
+    }
+
+    .sidebar .brand,
+    .sidebar .nav-label,
+    .sidebar-bottom {
+        display: none;
+    }
+
+    nav {
+        grid-template-columns: repeat(4,minmax(0,1fr));
+        gap: 3px;
+    }
+
+    .nav-item {
+        flex-direction: column;
+        justify-content: center;
+        padding: 8px 3px;
+        font-size: 11px;
+        gap: 4px;
+    }
+
+    .mobile-brand {
+        display: flex;
+        margin-bottom: 25px;
+        font-size: 23px;
+    }
+
+    .mobile-brand .logo {
+        width: 37px;
+        height: 37px;
+    }
+
+    main {
+        margin-left: 0;
+        padding: 22px 17px 125px;
+    }
+
+    .topbar {
+        margin-bottom: 21px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    .hero {
+        padding: 25px;
+    }
+
+    .ring {
+        width: 105px;
+        height: 105px;
+    }
+
+    .ring-inner {
+        width: 89px;
+        height: 89px;
+    }
+
+    .ring-inner strong {
+        font-size: 24px;
+    }
+
+    .ring-inner span {
+        font-size: 11px;
+    }
+
+    .stats {
+        gap: 10px;
+    }
+
+    .stat {
+        padding: 15px;
+    }
+
+    .stat-icon {
+        width: 38px;
+        height: 38px;
+        font-size: 19px;
+    }
+
+    .stat strong {
+        font-size: 22px;
+    }
+
+    .stat small {
+        font-size: 12px;
+    }
+
+    .filters {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .filters input {
+        grid-column: 1 / -1;
+    }
+
+    #toast {
+        bottom: 100px;
+        right: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 24px;
+    }
+
+    .hero .ring {
+        display: none;
+    }
+
+    .grid2 {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar {
+        flex-wrap: wrap;
+    }
+
+    .stat {
+        padding: 12px;
+    }
+
+    .stat strong {
+        font-size: 19px;
+    }
+
+    .dialog-body {
+        padding: 17px;
+    }
+
+    .dialog-footer {
+        padding: 15px;
+    }
+
+    .task-item {
+        gap: 6px;
+    }
+
+    .schedule-item {
+        gap: 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ======================================================
+     NAVEGACIÓN
+     ====================================================== -->
+
+<aside class="sidebar">
+    <div class="brand">
+        <div class="logo" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none"
+                 stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round">
+                <path d="M3 21h26M7 26h18M8 21a8 8 0 0 1 16 0"/>
+                <path d="M16 4v4M5 10l3 3M27 10l-3 3"/>
+            </svg>
+        </div>
+        not today
+    </div>
+
+    <div class="nav-label">MI ESPACIO</div>
+
+    <nav aria-label="Navegación principal">
+        <button class="nav-item active" data-page="home">
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.8">
+                <path d="M3 10 12 3l9 7v10H3z"/>
+                <path d="M9 20v-7h6v7"/>
+            </svg>
+            Inicio
+        </button>
+
+        <button class="nav-item" data-page="tasks">
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.8">
+                <rect x="4" y="3" width="16" height="18" rx="4"/>
+                <path d="m8 12 3 3 6-6"/>
+            </svg>
+            Tareas
+        </button>
+
+        <button class="nav-item" data-page="schedule">
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="5" width="18" height="16" rx="3"/>
+                <path d="M7 2v6M17 2v6M3 11h18M7 15h3M14 15h3"/>
+            </svg>
+            Horarios
+        </button>
+
+        <button class="nav-item" data-page="settings">
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.8">
+                <path d="M4 6h16M4 12h16M4 18h16"/>
+                <circle cx="8" cy="6" r="2.4" fill="var(--surface)"/>
+                <circle cx="16" cy="12" r="2.4" fill="var(--surface)"/>
+                <circle cx="10" cy="18" r="2.4" fill="var(--surface)"/>
+            </svg>
+            Ajustes
+        </button>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <strong>Un paso cada vez.</strong>
+        <p class="muted">
+            No necesitas hacerlo todo hoy.
+        </p>
+        <p id="saveStatus" class="muted" role="status">
+            Datos locales
+        </p>
+    </div>
+</aside>
+
+<!-- ======================================================
+     CONTENIDO
+     ====================================================== -->
+
+<main>
+<div class="container">
+
+    <div class="brand mobile-brand">
+        <div class="logo" aria-hidden="true">☀</div>
+        not today
+    </div>
+
+    <div id="storageWarning" class="notice error" role="alert" hidden></div>
+
+    <!-- INICIO -->
+
+    <section id="page-home" class="page">
+        <header class="topbar">
+            <div>
+                <h1 id="greeting"></h1>
+                <p id="currentDate"></p>
+            </div>
+
+            <button class="btn primary" data-action="new-task">
+                ＋ Nueva tarea
+            </button>
+        </header>
+
+        <div class="hero">
+            <div>
+                <div class="hero-label">TU ESPACIO · TU RITMO</div>
+                <h2 id="heroTitle">Vamos poco a poco.</h2>
+                <p id="heroText"></p>
+
+                <button class="btn" data-page="tasks">
+                    Ver mis tareas →
+                </button>
+            </div>
+
+            <div id="progressRing" class="ring" aria-hidden="true">
+                <div class="ring-inner">
+                    <strong id="progressPercent">0%</strong>
+                    <span>Completado</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats" id="homeStats"></div>
+
+        <div id="homeWarnings" class="stack"></div>
+
+        <div class="columns space">
+            <article class="card">
+                <div class="card-title">
+                    <h2>Próximas entregas</h2>
+                    <button class="btn ghost" data-page="tasks">
+                        Ver todas
+                    </button>
+                </div>
+
+                <div id="upcomingTasks"></div>
+            </article>
+
+            <article class="card">
+                <div class="card-title">
+                    <h2>Tu horario de hoy</h2>
+                    <button class="icon-btn" data-page="schedule"
+                            aria-label="Ver horarios">→</button>
+                </div>
+
+                <div id="todaySchedule"></div>
+            </article>
+        </div>
+    </section>
+
+    <!-- TAREAS -->
+
+    <section id="page-tasks" class="page" hidden>
+        <header class="topbar">
+            <div>
+                <h1>Mis tareas</h1>
+                <p>Todo lo que tienes en mente, en un solo lugar.</p>
+            </div>
+
+            <button class="btn primary" data-action="new-task">
+                ＋ Nueva tarea
+            </button>
+        </header>
+
+        <div class="filters">
+            <input id="searchTask" type="search"
+                   placeholder="Buscar tareas o asignaturas..."
+                   aria-label="Buscar tareas">
+
+            <select id="statusFilter" aria-label="Filtrar por estado">
+                <option value="all">Todas</option>
+                <option value="pending">Pendientes</option>
+                <option value="done">Completadas</option>
+                <option value="late">Atrasadas</option>
+            </select>
+
+            <select id="categoryFilter" aria-label="Filtrar por categoría">
+                <option value="">Todas las categorías</option>
+            </select>
+        </div>
+
+        <article class="card">
+            <div class="card-title">
+                <h2 id="taskCount">Tareas</h2>
+                <small id="taskTotalTime"></small>
+            </div>
+
+            <div id="taskList"></div>
+        </article>
+    </section>
+
+    <!-- HORARIOS -->
+
+    <section id="page-schedule" class="page" hidden>
+        <header class="topbar">
+            <div>
+                <h1>Mis horarios</h1>
+                <p>Reserva tiempo para lo que forma parte de tu vida.</p>
+            </div>
+
+            <button class="btn primary" data-action="new-event">
+                ＋ Añadir horario
+            </button>
+        </header>
+
+        <div class="notice info">
+            El sueño, las obligaciones y el tiempo libre protegido
+            quedarán fuera de los huecos de estudio del futuro planificador.
+        </div>
+
+        <div id="scheduleWarnings" class="space stack"></div>
+
+        <div class="columns space">
+
+            <article class="card">
+                <div class="card-title">
+                    <h2>Horarios recurrentes</h2>
+                </div>
+
+                <div id="eventList"></div>
+            </article>
+
+            <article class="card">
+                <div class="card-title">
+                    <h2>Vista por día</h2>
+                </div>
+
+                <select id="dayPreview" aria-label="Día de la semana"></select>
+
+                <div id="dayEvents" class="space"></div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- AJUSTES -->
+
+    <section id="page-settings" class="page" hidden>
+        <header class="topbar">
+            <div>
+                <h1>Ajustes</h1>
+                <p>Haz que not today se adapte a ti.</p>
+            </div>
+        </header>
+
+        <form id="settingsForm" class="stack">
+
+            <article class="card settings-card stack">
+                <div>
+                    <h2>Personalización</h2>
+                    <small>Tu espacio, a tu manera.</small>
+                </div>
+
+                <div class="grid2">
+                    <label class="field">
+                        Tu nombre
+                        <input id="userName" maxlength="50"
+                               placeholder="¿Cómo te llamas?">
+                    </label>
+
+                    <label class="field">
+                        Apariencia
+                        <select id="theme">
+                            <option value="auto">Según el sistema</option>
+                            <option value="light">Claro</option>
+                            <option value="dark">Oscuro</option>
+                        </select>
+                    </label>
+                </div>
+            </article>
+
+            <article class="card settings-card stack">
+                <div>
+                    <h2>Reglas de planificación</h2>
+                    <small>
+                        El margen ya funciona. Las demás reglas se
+                        utilizarán en el generador de la fase 2.
+                    </small>
+                </div>
+
+                <div id="numericSettings" class="grid2"></div>
+
+                <div class="grid2">
+                    <label class="field">
+                        Momento de mayor concentración
+                        <select id="preferred">
+                            <option value="any">Sin preferencia</option>
+                            <option value="morning">Mañana</option>
+                            <option value="afternoon">Tarde</option>
+                            <option value="evening">Noche</option>
+                        </select>
+                    </label>
+
+                    <label class="field">
+                        Estrategia de sobrecarga
+                        <select id="strategy">
+                            <option value="balanced">Equilibrada</option>
+                            <option value="conservative">Conservadora</option>
+                            <option value="intensive">Intensiva</option>
+                        </select>
+                    </label>
+                </div>
+
+                <div class="notice info">
+                    Tus horas de sueño y descanso protegido se
+                    configuran desde la sección Horarios.
+                </div>
+
+                <button class="btn primary" type="submit">
+                    Guardar ajustes
+                </button>
+
+                <p id="settingsError" class="notice error"
+                   role="alert" hidden></p>
+            </article>
+
+        </form>
+
+        <article class="card settings-card stack space">
+            <div>
+                <h2>Datos y copias de seguridad</h2>
+                <p class="muted">
+                    Tus datos se guardan en este navegador.
+                    No se envían a ningún servidor.
+                </p>
+            </div>
+
+            <div class="actions">
+                <button class="btn ghost" id="exportBtn">
+                    ↓ Exportar JSON
+                </button>
+
+                <button class="btn" id="importBtn">
+                    ↑ Importar JSON
+                </button>
+
+                <input type="file" id="importFile"
+                       accept=".json,application/json" hidden>
+            </div>
+
+            <hr class="section-line">
+
+            <div>
+                <h3>Datos de demostración</h3>
+                <p class="muted" id="exampleInfo"></p>
+            </div>
+
+            <div class="actions">
+                <button class="btn danger" id="deleteExamples">
+                    Eliminar ejemplos
+                </button>
+
+                <button class="btn danger" id="resetAll">
+                    Borrar todos los datos
+                </button>
+            </div>
+
+            <small>
+                not today · Versión 1.0 · Fase 1 · Sin servicios externos.
+            </small>
+        </article>
+    </section>
+
+</div>
+</main>
+
+<!-- ======================================================
+     FORMULARIO DE TAREAS
+     ====================================================== -->
+
+<dialog id="taskDialog" aria-labelledby="taskDialogTitle">
+<form id="taskForm">
+
+    <header class="dialog-head row between">
+        <h2 id="taskDialogTitle">Nueva tarea</h2>
+        <button type="button" class="icon-btn" data-close
+                aria-label="Cerrar">×</button>
+    </header>
+
+    <div class="dialog-body stack">
+
+        <label class="field">
+            Nombre de la tarea *
+            <input id="taskName" required maxlength="150"
+                   placeholder="Ej. Estudiar la Revolución francesa">
+        </label>
+
+        <div class="grid2">
+            <label class="field">
+                Asignatura o categoría
+                <input id="taskCategory" list="categories"
+                       maxlength="60" placeholder="Historia">
+            </label>
+
+            <label class="field">
+                Tipo de actividad
+                <input id="taskType" list="activityTypes"
+                       maxlength="50" required>
+                <small>Puedes escribir tu propio tipo.</small>
+            </label>
+        </div>
+
+        <datalist id="categories"></datalist>
+
+        <datalist id="activityTypes"></datalist>
+
+        <div class="grid2">
+
+            <label class="field">
+                Fecha límite
+                <input type="date" id="taskDate">
+            </label>
+
+            <label class="field">
+                Tiempo estimado (minutos)
+                <input type="number" id="taskMinutes"
+                       min="0" max="100000" step="1"
+                       placeholder="Ej. 90">
+            </label>
+
+        </div>
+
+        <div id="estimatePreview" class="notice info"></div>
+
+        <div id="dateWarning" class="notice" hidden></div>
+
+        <div class="grid2">
+            <label class="field">
+                Prioridad
+                <select id="taskPriority">
+                    <option value="low">Baja</option>
+                    <option value="medium">Media</option>
+                    <option value="high">Alta</option>
+                    <option value="critical">Muy alta</option>
+                </select>
+            </label>
+
+            <label class="field">
+                ¿Cuánto lo dominas?
+                <select id="taskMastery">
+                    <option value="1">1 · No lo entiendo</option>
+                    <option value="2">2 · Me cuesta</option>
+                    <option value="3">3 · Regular</option>
+                    <option value="4">4 · Lo llevo bien</option>
+                    <option value="5">5 · Solo repasar</option>
+                </select>
+            </label>
+        </div>
+
+        <hr class="section-line">
+
+        <div class="row between">
+            <h3>Subtareas</h3>
+            <button type="button" class="btn ghost" id="addSubtask">
+                ＋ Añadir
+            </button>
+        </div>
+
+        <div id="subtaskEditor" class="stack"></div>
+
+        <label class="field">
+            Notas
+            <textarea id="taskNotes" maxlength="5000"
+                      placeholder="Apuntes, materiales, páginas..."></textarea>
+        </label>
+
+        <p id="taskError" class="notice error" role="alert" hidden></p>
+    </div>
+
+    <footer class="dialog-footer">
+        <button type="button" class="btn danger" id="deleteTask">
+            Eliminar
+        </button>
+
+        <button type="button" class="btn" data-close>
+            Cancelar
+        </button>
+
+        <button type="submit" class="btn primary">
+            Guardar tarea
+        </button>
+    </footer>
+
+</form>
+</dialog>
+
+<!-- ======================================================
+     FORMULARIO DE HORARIOS
+     ====================================================== -->
+
+<dialog id="eventDialog" aria-labelledby="eventDialogTitle">
+<form id="eventForm">
+
+    <header class="dialog-head row between">
+        <h2 id="eventDialogTitle">Nuevo horario</h2>
+
+        <button class="icon-btn" type="button" data-close
+                aria-label="Cerrar">×</button>
+    </header>
+
+    <div class="dialog-body stack">
+
+        <label class="field">
+            Nombre *
+            <input id="eventName" required maxlength="100"
+                   placeholder="Ej. Entrenamiento">
+        </label>
+
+        <label class="field">
+            Tipo de horario
+            <select id="eventKind">
+                <option value="fixed">Obligación fija</option>
+                <option value="sleep">Sueño</option>
+                <option value="free">Tiempo libre protegido</option>
+            </select>
+        </label>
+
+        <div class="grid2">
+            <label class="field">
+                Hora de inicio
+                <input type="time" id="eventStart" required>
+            </label>
+
+            <label class="field">
+                Hora de finalización
+                <input type="time" id="eventEnd" required>
+            </label>
+        </div>
+
+        <p id="overnightInfo" class="notice info" hidden>
+            Este horario termina al día siguiente.
+        </p>
+
+        <div>
+            <h3>Días de repetición</h3>
+            <small>Selecciona los días en los que comienza.</small>
+        </div>
+
+        <div id="eventDays" class="days"></div>
+
+        <div class="actions">
+            <button type="button" class="btn" data-days="weekdays">
+                Lunes a viernes
+            </button>
+
+            <button type="button" class="btn" data-days="all">
+                Todos
+            </button>
+
+            <button type="button" class="btn" data-days="weekend">
+                Fin de semana
+            </button>
+        </div>
+
+        <p id="eventError" class="notice error" role="alert" hidden></p>
+
+        <div id="conflictBox" class="notice" hidden>
+            <p id="conflictText"></p>
+
+            <label class="sub-check">
+                <input type="checkbox" id="allowConflict">
+                Guardar igualmente este solapamiento.
+            </label>
+        </div>
+    </div>
+
+    <footer class="dialog-footer">
+        <button type="button" class="btn danger" id="deleteEvent">
+            Eliminar
+        </button>
+
+        <button type="button" class="btn" data-close>
+            Cancelar
+        </button>
+
+        <button type="submit" class="btn primary">
+            Guardar horario
+        </button>
+    </footer>
+
+</form>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+"use strict";
+
+/* ==========================================================
+   1. FUNCIONES BÁSICAS
+   ========================================================== */
+
+// Es una forma corta de escribir document.getElementById().
+const $ = id => document.getElementById(id);
+
+const STORAGE_KEY = "not_today_data";
+
+const DAYS = [
+    "Lunes", "Martes", "Miércoles", "Jueves",
+    "Viernes", "Sábado", "Domingo"
+];
+
+const SHORT_DAYS = ["L", "M", "X", "J", "V", "S", "D"];
+
+const TYPES = [
+    "Tarea", "Examen", "Memorización", "Proyecto",
+    "Hábito", "Objetivo personal", "Repaso", "Otro"
+];
+
+const PRIORITIES = {
+    low: "Baja",
+    medium: "Media",
+    high: "Alta",
+    critical: "Muy alta"
+};
+
+const PRIORITY_VALUE = {
+    low: 1,
+    medium: 2,
+    high: 3,
+    critical: 4
+};
+
+const EVENT_KINDS = {
+    fixed: "Obligación",
+    sleep: "Sueño",
+    free: "Descanso protegido"
+};
+
+// Cada ajuste tiene: nombre interno, etiqueta, mínimo, máximo y valor inicial.
+const SETTINGS_FIELDS = [
+    ["margin", "Margen de seguridad (%)", 0, 200, 30],
+    ["block", "Bloque normal (min)", 10, 180, 50],
+    ["breakTime", "Pausa normal (min)", 1, 60, 10],
+    ["memoryBlock", "Memorización (min)", 5, 90, 20],
+    ["longBreak", "Descanso largo (min)", 5, 120, 25],
+    ["longBreakEvery", "Bloques antes del descanso largo", 1, 10, 3],
+    ["maxTasks", "Máximo de tareas diferentes al día", 1, 20, 3],
+    ["maxPerBlock", "Máximo de tareas por bloque", 1, 10, 2],
+    ["weekdayLimit", "Estudio máximo entre semana (min)", 0, 1440, 180],
+    ["weekendLimit", "Estudio máximo en fin de semana (min)", 0, 1440, 300],
+    ["freeTime", "Tiempo libre mínimo diario (min)", 0, 1440, 90],
+    ["advanceDays", "Días de antelación ideal", 0, 30, 1]
+];
+
+// Crea identificadores diferentes para cada elemento.
+function uid() {
+    if (globalThis.crypto?.randomUUID) {
+        return crypto.randomUUID();
+    }
+
+    return Date.now().toString(36) +
+        "-" + Math.random().toString(36).slice(2);
+}
+
+// Evita que un texto escrito o importado se interprete como HTML.
+function esc(value) {
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    }[character]));
+}
+
+function unique(values) {
+    return [...new Set(values)];
+}
+
+function pad(number) {
+    return String(number).padStart(2, "0");
+}
+
+// Trabajamos con fechas locales para no desplazar un día por la zona horaria.
+function localDate(date = new Date()) {
+    return date.getFullYear() + "-" +
+        pad(date.getMonth() + 1) + "-" +
+        pad(date.getDate());
+}
+
+function dateAfter(days) {
+    const date = new Date();
+    date.setDate(date.getDate() + days);
+    return localDate(date);
+}
+
+function validDate(text) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(text)) return false;
+
+    const date = new Date(text + "T12:00:00");
+
+    return !Number.isNaN(date.getTime()) &&
+        localDate(date) === text;
+}
+
+function readableDate(text) {
+    if (!text) return "Sin fecha";
+
+    return new Date(text + "T12:00:00").toLocaleDateString("es-ES", {
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+    });
+}
+
+function currentDay() {
+    // JavaScript usa domingo = 0. Nosotros usamos lunes = 0.
+    return (new Date().getDay() + 6) % 7;
+}
+
+function formatMinutes(minutes) {
+    const amount = Math.round(minutes);
+    const hours = Math.floor(amount / 60);
+    const remaining = amount % 60;
+
+    if (hours === 0) return remaining + " min";
+    if (remaining === 0) return hours + " h";
+
+    return hours + " h " + remaining + " min";
+}
+
+function timeToMinutes(time) {
+    const [hours, minutes] = time.split(":").map(Number);
+    return hours * 60 + minutes;
+}
+
+function minutesToTime(minutes) {
+    if (minutes === 1440) return "24:00";
+
+    return pad(Math.floor(minutes / 60)) + ":" + pad(minutes % 60);
+}
+
+function isValidTime(time) {
+    return typeof time === "string" &&
+        /^([01]\d|2[0-3]):[0-5]\d$/.test(time);
+}
+
+let toastTimer;
+
+function notify(message) {
+    clearTimeout(toastTimer);
+
+    $("toast").textContent = message;
+    $("toast").hidden = false;
+
+    toastTimer = setTimeout(() => {
+        $("toast").hidden = true;
+    }, 3200);
+}
+
+function showError(element, message = "") {
+    element.textContent = message;
+    element.hidden = !message;
+}
+
+/* ==========================================================
+   2. DATOS INICIALES
+   ========================================================== */
+
+function defaultSettings() {
+    const settings = {
+        userName: "",
+        theme: "auto",
+        preferred: "any",
+        strategy: "balanced"
+    };
+
+    for (const [key, label, min, max, initial] of SETTINGS_FIELDS) {
+        settings[key] = initial;
+    }
+
+    return settings;
+}
+
+function emptyData() {
+    return {
+        version: 1,
+        settings: defaultSettings(),
+        tasks: [],
+        events: []
+    };
+}
+
+function exampleData() {
+    const result = emptyData();
+
+    function exampleTask(name, category, type, days,
+                         minutes, priority, mastery, subtasks = []) {
+        return {
+            id: uid(),
+            name,
+            category,
+            type,
+            due: dateAfter(days),
+            minutes,
+            priority,
+            mastery,
+            notes: "",
+            done: false,
+            completedAt: null,
+            example: true,
+            subtasks: subtasks.map(text => ({
+                id: uid(),
+                text,
+                done: false
+            }))
+        };
+    }
+
+    result.tasks = [
+        exampleTask(
+            "Preparar examen de Historia",
+            "Historia", "Examen", 4, 240, "high", 2,
+            ["Leer los apuntes", "Hacer un esquema", "Practicar preguntas"]
+        ),
+        exampleTask(
+            "Ejercicios de ecuaciones",
+            "Matemáticas", "Tarea", 2, 60, "high", 3
+        ),
+        exampleTask(
+            "Aprender vocabulario",
+            "Inglés", "Memorización", 5, 40, "medium", 3
+        ),
+        exampleTask(
+            "Continuar curso de Python",
+            "Programación", "Objetivo personal", 10, 90, "low", 2
+        )
+    ];
+
+    function exampleEvent(name, kind, start, end, days) {
+        return {
+            id: uid(),
+            name,
+            kind,
+            start,
+            end,
+            days,
+            example: true
+        };
+    }
+
+    result.events = [
+        exampleEvent(
+            "Instituto", "fixed", "08:30", "15:00",
+            [0,1,2,3,4]
+        ),
+        exampleEvent(
+            "Entrenamiento", "fixed", "16:30", "18:45",
+            [0,1,2,3,4]
+        ),
+        exampleEvent(
+            "Dormir", "sleep", "22:30", "07:00",
+            [0,1,2,3,4,5,6]
+        ),
+        exampleEvent(
+            "Pasear y desconectar", "free", "19:00", "19:30",
+            [0,1,2,3,4]
+        )
+    ];
+
+    return result;
+}
+
+/* ==========================================================
+   3. VALIDACIÓN Y ALMACENAMIENTO
+   ========================================================== */
+
+// Comprobamos los datos antes de confiar en un archivo importado.
+function validateData(raw) {
+    function check(condition, message) {
+        if (!condition) throw new Error(message);
+    }
+
+    function text(value, max, required = false) {
+        check(
+            typeof value === "string" &&
+            value.length <= max &&
+            (!required || value.trim().length > 0),
+            "Hay un campo de texto no válido."
+        );
+
+        return value;
+    }
+
+    function integer(value, min, max) {
+        check(
+            Number.isInteger(value) && value >= min && value <= max,
+            "Hay un número fuera de los límites permitidos."
+        );
+
+        return value;
+    }
+
+    function boolean(value) {
+        check(typeof value === "boolean", "Estado no válido.");
+        return value;
+    }
+
+    check(raw && raw.version === 1, "Versión de archivo incompatible.");
+
+    check(
+        Array.isArray(raw.tasks) &&
+        Array.isArray(raw.events) &&
+        raw.settings &&
+        typeof raw.settings === "object",
+        "El archivo no tiene la estructura de not today."
+    );
+
+    check(
+        raw.tasks.length <= 5000 && raw.events.length <= 500,
+        "El archivo contiene demasiados elementos."
+    );
+
+    const result = emptyData();
+    const settings = raw.settings;
+
+    result.settings.userName = text(settings.userName, 50);
+
+    check(
+        ["auto","light","dark"].includes(settings.theme),
+        "Tema no válido."
+    );
+
+    check(
+        ["any","morning","afternoon","evening"].includes(settings.preferred),
+        "Preferencia no válida."
+    );
+
+    check(
+        ["balanced","conservative","intensive"].includes(settings.strategy),
+        "Estrategia no válida."
+    );
+
+    result.settings.theme = settings.theme;
+    result.settings.preferred = settings.preferred;
+    result.settings.strategy = settings.strategy;
+
+    for (const [key, label, min, max] of SETTINGS_FIELDS) {
+        result.settings[key] = integer(settings[key], min, max);
+    }
+
+    check(
+        result.settings.maxPerBlock <= result.settings.maxTasks,
+        "El máximo por bloque supera el máximo diario."
+    );
+
+    const ids = new Set();
+
+    function validId(id) {
+        check(
+            typeof id === "string" &&
+            /^[a-zA-Z0-9_-]{1,100}$/.test(id) &&
+            !ids.has(id),
+            "Falta un identificador o hay identificadores duplicados."
+        );
+
+        ids.add(id);
+        return id;
+    }
+
+    result.tasks = raw.tasks.map(task => {
+        check(
+            Array.isArray(task.subtasks) && task.subtasks.length <= 200,
+            "Subtareas no válidas."
+        );
+
+        check(
+            task.due === "" ||
+            (typeof task.due === "string" && validDate(task.due)),
+            "Fecha no válida."
+        );
+
+        check(
+            ["low","medium","high","critical"].includes(task.priority),
+            "Prioridad no válida."
+        );
+
+        check(
+            task.completedAt === null ||
+            (typeof task.completedAt === "string" &&
+             Number.isFinite(Date.parse(task.completedAt))),
+            "Fecha de finalización no válida."
+        );
+
+        return {
+            id: validId(task.id),
+            name: text(task.name, 150, true),
+            category: text(task.category, 60),
+            type: text(task.type, 50, true),
+            due: task.due,
+            minutes: integer(task.minutes, 0, 100000),
+            priority: task.priority,
+            mastery: integer(task.mastery, 1, 5),
+            notes: text(task.notes, 5000),
+            done: boolean(task.done),
+            completedAt: task.completedAt,
+            example: boolean(task.example),
+            subtasks: task.subtasks.map(subtask => ({
+                id: validId(subtask.id),
+                text: text(subtask.text, 200, true),
+                done: boolean(subtask.done)
+            }))
+        };
+    });
+
+    result.events = raw.events.map(event => {
+        check(
+            ["fixed","sleep","free"].includes(event.kind),
+            "Tipo de horario no válido."
+        );
+
+        check(
+            isValidTime(event.start) &&
+            isValidTime(event.end) &&
+            event.start !== event.end,
+            "Horas no válidas."
+        );
+
+        check(
+            Array.isArray(event.days) &&
+            event.days.length > 0 &&
+            event.days.length <= 7,
+            "Días no válidos."
+        );
+
+        return {
+            id: validId(event.id),
+            name: text(event.name, 100, true),
+            kind: event.kind,
+            start: event.start,
+            end: event.end,
+            days: unique(event.days.map(day => integer(day, 0, 6))),
+            example: boolean(event.example)
+        };
+    });
+
+    return result;
+}
+
+let corruptedStorage = false;
+let firstLaunch = false;
+
+function loadData() {
+    let saved;
+
+    try {
+        saved = localStorage.getItem(STORAGE_KEY);
+    } catch {
+        showError(
+            $("storageWarning"),
+            "Tu navegador no permite acceder al almacenamiento. " +
+            "Puedes usar la aplicación, pero exporta tus datos antes de cerrar."
+        );
+
+        return emptyData();
+    }
+
+    if (saved === null) {
+        firstLaunch = true;
+        return exampleData();
+    }
+
+    try {
+        return validateData(JSON.parse(saved));
+    } catch {
+        corruptedStorage = true;
+
+        showError(
+            $("storageWarning"),
+            "No se han podido leer los datos guardados. " +
+            "Para evitar sobrescribirlos, el guardado está desactivado. " +
+            "Importa una copia válida o restablece los datos en Ajustes."
+        );
+
+        return emptyData();
+    }
+}
+
+let data = loadData();
+
+function saveData() {
+    if (corruptedStorage) {
+        $("saveStatus").textContent = "Guardado desactivado";
+        return false;
+    }
+
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+
+        $("saveStatus").textContent = "✓ Guardado en este dispositivo";
+        showError($("storageWarning"));
+
+        return true;
+    } catch {
+        $("saveStatus").textContent = "No se pudo guardar";
+
+        showError(
+            $("storageWarning"),
+            "No se han podido guardar los cambios. " +
+            "El almacenamiento puede estar lleno o bloqueado. " +
+            "Exporta una copia JSON antes de cerrar."
+        );
+
+        return false;
+    }
+}
+
+function changed(message) {
+    const saved = saveData();
+
+    renderAll();
+
+    notify(saved ? message : message + " · Solo en memoria");
+}
+
+// Margen aplicado cuando se muestra o calcula una estimación.
+// No modificamos el tiempo original para evitar sumar el margen dos veces.
+function adjustedMinutes(task) {
+    return Math.ceil(task.minutes * (100 + data.settings.margin) / 100);
+}
+
+/* ==========================================================
+   4. TEMA Y NAVEGACIÓN
+   ========================================================== */
+
+const darkPreference = window.matchMedia("(prefers-color-scheme: dark)");
+
+function applyTheme() {
+    const preference = data.settings.theme;
+
+    const dark = preference === "dark" ||
+        (preference === "auto" && darkPreference.matches);
+
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+}
+
+darkPreference.addEventListener("change", applyTheme);
+
+let activePage = "home";
+
+function goTo(page) {
+    if (!["home","tasks","schedule","settings"].includes(page)) return;
+
+    activePage = page;
+
+    document.querySelectorAll(".page").forEach(section => {
+        section.hidden = section.id !== "page-" + page;
+    });
+
+    document.querySelectorAll(".nav-item").forEach(button => {
+        const active = button.dataset.page === page;
+
+        button.classList.toggle("active", active);
+
+        if (active) {
+            button.setAttribute("aria-current", "page");
+        } else {
+            button.removeAttribute("aria-current");
+        }
+    });
+
+    if (page === "settings") {
+        fillSettings();
+    }
+
+    if (page === "home") renderHome();
+    if (page === "tasks") renderTasks();
+    if (page === "schedule") renderSchedule();
+
+    window.scrollTo(0, 0);
+
+    const heading = $("page-" + page).querySelector("h1");
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+}
+
+/* ==========================================================
+   5. RENDERIZADO DE TAREAS
+   ========================================================== */
+
+function taskSort(a, b) {
+    return Number(a.done) - Number(b.done) ||
+        (a.due || "9999-12-31").localeCompare(b.due || "9999-12-31") ||
+        PRIORITY_VALUE[b.priority] - PRIORITY_VALUE[a.priority] ||
+        a.mastery - b.mastery;
+}
+
+function isLate(task) {
+    return !task.done && task.due && task.due < localDate();
+}
+
+function dateLabel(task) {
+    if (!task.due) return "Sin fecha";
+    if (task.done) return readableDate(task.due);
+    if (task.due === localDate()) return "Hoy";
+    if (task.due === dateAfter(1)) return "Mañana";
+    if (isLate(task)) return "Atrasada · " + readableDate(task.due);
+
+    return readableDate(task.due);
+}
+
+function emptyState(icon, title, description, action = "", label = "") {
+    return `
+        <div class="empty">
+            <div class="empty-icon" aria-hidden="true">${icon}</div>
+            <h3>${esc(title)}</h3>
+            <p>${esc(description)}</p>
+            ${action ? `
+                <button class="btn ghost" data-action="${action}">
+                    ${esc(label)}
+                </button>
+            ` : ""}
+        </div>
+    `;
+}
+
+function taskHTML(task, compact = false) {
+    const completedSubtasks = task.subtasks.filter(sub => sub.done).length;
+
+    const priorityClass = {
+        low: "",
+        medium: "purple",
+        high: "orange",
+        critical: "red"
+    }[task.priority];
+
+    const time = task.minutes > 0 ?
+        formatMinutes(adjustedMinutes(task)) :
+        "Sin estimación";
+
+    return `
+        <div class="task-item ${task.done ? "done" : ""}">
+            <button class="check"
+                    data-action="toggle-task"
+                    data-id="${task.id}"
+                    aria-label="${task.done ? "Reabrir" : "Completar"} ${esc(task.name)}"
+                    aria-pressed="${task.done}">
+                <span>✓</span>
+            </button>
+
+            <div class="flexible">
+
+                <button class="task-title"
+                        data-action="edit-task"
+                        data-id="${task.id}">
+                    ${esc(task.name)}
+                </button>
+
+                <div class="meta">
+                    <span class="tag purple">
+                        ${esc(task.category || "General")}
+                    </span>
+
+                    <span class="tag ${isLate(task) ? "red" : ""}">
+                        ${esc(dateLabel(task))}
+                    </span>
+
+                    <span class="tag ${task.minutes ? "" : "orange"}">
+                        ${time}
+                    </span>
+
+                    ${task.done ? '<span class="tag green">Completada</span>' : ""}
+                </div>
+
+                ${!compact ? `
+                    <div class="meta">
+                        <span class="tag">${esc(task.type)}</span>
+
+                        <span class="tag ${priorityClass}">
+                            Prioridad ${PRIORITIES[task.priority].toLowerCase()}
+                        </span>
+
+                        <span class="tag">Dominio ${task.mastery}/5</span>
+
+                        ${task.example ? '<span class="tag">Ejemplo</span>' : ""}
+                    </div>
+
+                    ${task.subtasks.length ? `
+                        <div class="sub-list">
+                            <small>
+                                Subtareas: ${completedSubtasks}/${task.subtasks.length}
+                            </small>
+
+                            ${task.subtasks.map(sub => `
+                                <label class="sub-check">
+                                    <input type="checkbox"
+                                           data-task="${task.id}"
+                                           data-sub="${sub.id}"
+                                           ${sub.done ? "checked" : ""}>
+
+                                    <span>${esc(sub.text)}</span>
+                                </label>
+                            `).join("")}
+                        </div>
+                    ` : ""}
+
+                    ${task.notes ?
+                        `<p class="task-note">${esc(task.notes)}</p>` : ""}
+                ` : ""}
+            </div>
+
+            <button class="icon-btn"
+                    data-action="edit-task"
+                    data-id="${task.id}"
+                    aria-label="Editar ${esc(task.name)}">✎</button>
+        </div>
+    `;
+}
+
+function refreshCategories() {
+    const selected = $("categoryFilter").value;
+
+    const categories = unique(
+        data.tasks.map(task => task.category).filter(Boolean)
+    ).sort((a, b) => a.localeCompare(b, "es"));
+
+    $("categoryFilter").innerHTML =
+        '<option value="">Todas las categorías</option>' +
+        categories.map(category =>
+            `<option value="${esc(category)}">${esc(category)}</option>`
+        ).join("");
+
+    if (categories.includes(selected)) {
+        $("categoryFilter").value = selected;
+    }
+
+    const suggestions = unique([
+        ...categories,
+        "Matemáticas", "Historia", "Inglés", "Lengua",
+        "Física", "Química", "Programación", "Personal"
+    ]);
+
+    $("categories").innerHTML = suggestions.map(category =>
+        `<option value="${esc(category)}"></option>`
+    ).join("");
+
+    const types = unique([...TYPES, ...data.tasks.map(task => task.type)]);
+
+    $("activityTypes").innerHTML = types.map(type =>
+        `<option value="${esc(type)}"></option>`
+    ).join("");
+}
+
+function renderTasks() {
+    const search = $("searchTask").value.trim().toLocaleLowerCase("es");
+    const status = $("statusFilter").value;
+    const category = $("categoryFilter").value;
+
+    const filtered = data.tasks.filter(task => {
+        const searchable = [
+            task.name, task.category, task.type, task.notes
+        ].join(" ").toLocaleLowerCase("es");
+
+        if (search && !searchable.includes(search)) return false;
+        if (category && task.category !== category) return false;
+        if (status === "pending" && task.done) return false;
+        if (status === "done" && !task.done) return false;
+        if (status === "late" && !isLate(task)) return false;
+
+        return true;
+    }).sort(taskSort);
+
+    $("taskCount").textContent =
+        filtered.length + (filtered.length === 1 ? " tarea" : " tareas");
+
+    const pendingTime = filtered
+        .filter(task => !task.done)
+        .reduce((sum, task) => sum + adjustedMinutes(task), 0);
+
+    $("taskTotalTime").textContent =
+        formatMinutes(pendingTime) + " pendientes con margen";
+
+    $("taskList").innerHTML = filtered.length ?
+        filtered.map(task => taskHTML(task)).join("") :
+        emptyState(
+            "✦",
+            data.tasks.length ? "No hay coincidencias" : "Tu lista está vacía",
+            data.tasks.length ?
+                "Prueba con otros filtros." :
+                "Añade algo cuando lo necesites.",
+            "new-task",
+            "＋ Nueva tarea"
+        );
+}
+
+/* ==========================================================
+   6. CREAR, EDITAR Y ELIMINAR TAREAS
+   ========================================================== */
+
+let editingTaskId = null;
+
+function addSubtaskRow(subtask = null) {
+    if ($("subtaskEditor").children.length >= 200) {
+        showError($("taskError"), "Se permiten hasta 200 subtareas.");
+        return;
+    }
+
+    const row = document.createElement("div");
+    row.className = "row";
+    row.dataset.id = subtask?.id || uid();
+
+    row.innerHTML = `
+        <input type="checkbox" aria-label="Subtarea completada"
+               ${subtask?.done ? "checked" : ""}>
+
+        <input type="text" maxlength="200"
+               aria-label="Nombre de subtarea"
+               placeholder="Escribe una subtarea"
+               value="${esc(subtask?.text || "")}">
+
+        <button type="button" class="icon-btn"
+                aria-label="Quitar subtarea">×</button>
+    `;
+
+    row.querySelector("button").addEventListener("click", () => row.remove());
+
+    $("subtaskEditor").appendChild(row);
+
+    if (!subtask) {
+        row.querySelector('input[type="text"]').focus();
+    }
+}
+
+function updateEstimate() {
+    const minutes = Number($("taskMinutes").value);
+    const margin = data.settings.margin;
+
+    $("estimatePreview").textContent = minutes > 0 ?
+        "Estimación con margen del " + margin + " %: " +
+        formatMinutes(Math.ceil(minutes * (100 + margin) / 100)) + "." :
+        "Puedes guardarla sin tiempo. Necesitará una estimación para planificarla.";
+
+    const due = $("taskDate").value;
+
+    $("dateWarning").hidden = !due || due >= localDate();
+
+    $("dateWarning").textContent =
+        "Esta fecha ya ha pasado. La tarea aparecerá como atrasada.";
+}
+
+function openTask(id = null) {
+    const task = data.tasks.find(item => item.id === id);
+
+    if (id && !task) return;
+
+    editingTaskId = task?.id || null;
+
+    $("taskForm").reset();
+    $("subtaskEditor").replaceChildren();
+
+    $("taskDialogTitle").textContent = task ? "Editar tarea" : "Nueva tarea";
+
+    $("taskName").value = task?.name || "";
+    $("taskCategory").value = task?.category || "";
+    $("taskType").value = task?.type || "Tarea";
+    $("taskDate").value = task?.due || "";
+    $("taskMinutes").value = task?.minutes || "";
+    $("taskPriority").value = task?.priority || "medium";
+    $("taskMastery").value = task?.mastery || 3;
+    $("taskNotes").value = task?.notes || "";
+
+    $("deleteTask").hidden = !task;
+
+    showError($("taskError"));
+
+    task?.subtasks.forEach(addSubtaskRow);
+
+    updateEstimate();
+    $("taskDialog").showModal();
+    $("taskName").focus();
+}
+
+$("taskForm").addEventListener("submit", event => {
+    event.preventDefault();
+
+    const previous = data.tasks.find(task => task.id === editingTaskId);
+
+    if (!previous && data.tasks.length >= 5000) {
+        showError($("taskError"), "Se ha alcanzado el límite de tareas.");
+        return;
+    }
+
+    const name = $("taskName").value.trim();
+    const type = $("taskType").value.trim();
+    const due = $("taskDate").value;
+
+    if (!name || !type) {
+        showError($("taskError"), "Escribe un nombre y un tipo de actividad.");
+        return;
+    }
+
+    if (due && !validDate(due)) {
+        showError($("taskError"), "La fecha no es válida.");
+        return;
+    }
+
+    const subtasks = [...$("subtaskEditor").children]
+        .map(row => ({
+            id: row.dataset.id,
+            text: row.querySelector('input[type="text"]').value.trim(),
+            done: row.querySelector('input[type="checkbox"]').checked
+        }))
+        .filter(sub => sub.text);
+
+    const task = {
+        id: previous?.id || uid(),
+        name,
+        category: $("taskCategory").value.trim() || "General",
+        type,
+        due,
+        minutes: Number($("taskMinutes").value) || 0,
+        priority: $("taskPriority").value,
+        mastery: Number($("taskMastery").value),
+        notes: $("taskNotes").value.trim(),
+        done: previous?.done || false,
+        completedAt: previous?.completedAt || null,
+        subtasks,
+
+        // Un ejemplo editado pasa a ser una tarea personal.
+        example: false
+    };
+
+    if (previous) {
+        data.tasks = data.tasks.map(item =>
+            item.id === task.id ? task : item
+        );
+    } else {
+        data.tasks.push(task);
+    }
+
+    $("taskDialog").close();
+
+    changed(previous ? "Tarea actualizada" : "Tarea creada");
+});
+
+function toggleTask(id) {
+    const task = data.tasks.find(item => item.id === id);
+    if (!task) return;
+
+    task.done = !task.done;
+    task.completedAt = task.done ? new Date().toISOString() : null;
+
+    changed(task.done ? "¡Una menos! Buen trabajo." : "Tarea reabierta");
+}
+
+$("deleteTask").addEventListener("click", () => {
+    if (!confirm("¿Quieres eliminar esta tarea y sus subtareas?")) return;
+
+    data.tasks = data.tasks.filter(task => task.id !== editingTaskId);
+
+    $("taskDialog").close();
+    changed("Tarea eliminada");
+});
+
+$("addSubtask").addEventListener("click", () => addSubtaskRow());
+
+$("taskMinutes").addEventListener("input", updateEstimate);
+$("taskDate").addEventListener("input", updateEstimate);
+
+$("searchTask").addEventListener("input", renderTasks);
+$("statusFilter").addEventListener("change", renderTasks);
+$("categoryFilter").addEventListener("change", renderTasks);
+
+document.addEventListener("change", event => {
+    const input = event.target;
+
+    if (!input.dataset.sub) return;
+
+    const task = data.tasks.find(item => item.id === input.dataset.task);
+    const subtask = task?.subtasks.find(item => item.id === input.dataset.sub);
+
+    if (!subtask) return;
+
+    subtask.done = input.checked;
+
+    saveData();
+    renderTasks();
+
+    const updated = document.querySelector(
+        `[data-sub="${subtask.id}"]`
+    );
+
+    updated?.focus({ preventScroll: true });
+});
+
+/* ==========================================================
+   7. MOTOR DE HORARIOS Y SOLAPAMIENTOS
+   ========================================================== */
+
+// Convierte cada horario en fragmentos dentro de un día.
+// Ejemplo: dormir 22:30-07:00 produce dos fragmentos:
+// 22:30-24:00 y 00:00-07:00 del día siguiente.
+
+function segmentsForDay(event, day) {
+    const start = timeToMinutes(event.start);
+    const end = timeToMinutes(event.end);
+
+    const previousDay = (day + 6) % 7;
+    const parts = [];
+
+    if (event.days.includes(day)) {
+        if (end > start) {
+            parts.push({ start, end, event });
+        } else {
+            parts.push({ start, end: 1440, event });
+        }
+    }
+
+    if (end < start && end > 0 && event.days.includes(previousDay)) {
+        parts.push({ start: 0, end, event });
+    }
+
+    return parts;
+}
+
+function daySegments(day) {
+    return data.events
+        .flatMap(event => segmentsForDay(event, day))
+        .sort((a, b) => a.start - b.start || a.end - b.end);
+}
+
+function overlapDays(a, b) {
+    const result = [];
+
+    for (let day = 0; day < 7; day++) {
+        const first = segmentsForDay(a, day);
+        const second = segmentsForDay(b, day);
+
+        const overlaps = first.some(x =>
+            second.some(y => x.start < y.end && y.start < x.end)
+        );
+
+        if (overlaps) result.push(day);
+    }
+
+    return result;
+}
+
+function conflictsFor(candidate) {
+    return data.events
+        .filter(event => event.id !== candidate.id)
+        .map(event => ({
+            event,
+            days: overlapDays(candidate, event)
+        }))
+        .filter(conflict => conflict.days.length);
+}
+
+function allConflicts() {
+    const conflicts = [];
+
+    for (let i = 0; i < data.events.length; i++) {
+        for (let j = i + 1; j < data.events.length; j++) {
+            const a = data.events[i];
+            const b = data.events[j];
+            const days = overlapDays(a, b);
+
+            if (days.length) {
+                conflicts.push({
+                    a,
+                    b,
+                    days
+                });
+            }
+        }
+    }
+
+    return conflicts;
+}
+
+function dayNames(days) {
+    if (days.length === 7) return "Todos los días";
+
+    if ([0,1,2,3,4].every(day => days.includes(day)) && days.length === 5) {
+        return "Lunes a viernes";
+    }
+
+    if (days.length === 2 && days.includes(5) && days.includes(6)) {
+        return "Fin de semana";
+    }
+
+    return [...days].sort((a,b) => a-b)
+        .map(day => DAYS[day].slice(0,3))
+        .join(", ");
+}
+
+function segmentHTML(segment) {
+    const event = segment.event;
+
+    return `
+        <div class="schedule-item">
+            <div class="schedule-line ${event.kind}"></div>
+
+            <div class="flexible">
+                <div class="schedule-time">
+                    ${minutesToTime(segment.start)}
+                    – ${minutesToTime(segment.end)}
+                </div>
+
+                <h3 class="wrap">${esc(event.name)}</h3>
+
+                <small>${EVENT_KINDS[event.kind]}</small>
+            </div>
+
+            <button class="icon-btn"
+                    data-action="edit-event"
+                    data-id="${event.id}"
+                    aria-label="Editar ${esc(event.name)}">✎</button>
+        </div>
+    `;
+}
+
+function renderDayEvents() {
+    const day = Number($("dayPreview").value);
+    const segments = daySegments(day);
+
+    $("dayEvents").innerHTML = segments.length ?
+        segments.map(segmentHTML).join("") :
+        emptyState(
+            "☀",
+            "Sin horarios este día",
+            "Puedes añadir obligaciones o reservar tiempo libre.",
+            "new-event",
+            "Añadir horario"
+        );
+}
+
+function renderSchedule() {
+    const events = [...data.events].sort((a, b) =>
+        a.start.localeCompare(b.start)
+    );
+
+    $("eventList").innerHTML = events.length ?
+        events.map(event => `
+            <div class="schedule-item">
+                <div class="schedule-line ${event.kind}"></div>
+
+                <div class="flexible">
+                    <h3 class="wrap">${esc(event.name)}</h3>
+
+                    <div class="schedule-time">
+                        ${event.start} – ${event.end}
+                        ${event.end < event.start ? " (+1 día)" : ""}
+                    </div>
+
+                    <small>${dayNames(event.days)}</small>
+
+                    <div class="meta">
+                        <span class="tag ${event.kind === "free" ? "green" : "purple"}">
+                            ${EVENT_KINDS[event.kind]}
+                        </span>
+
+                        ${event.example ? '<span class="tag">Ejemplo</span>' : ""}
+                    </div>
+                </div>
+
+                <button class="icon-btn"
+                        data-action="edit-event"
+                        data-id="${event.id}"
+                        aria-label="Editar ${esc(event.name)}">✎</button>
+            </div>
+        `).join("") :
+        emptyState(
+            "◷",
+            "Todavía no tienes horarios",
+            "Empieza configurando tu sueño y tus obligaciones.",
+            "new-event",
+            "＋ Añadir horario"
+        );
+
+    const conflicts = allConflicts();
+    const warnings = [];
+
+    if (conflicts.length) {
+        warnings.push(`
+            <div class="notice">
+                <strong>Hay horarios solapados.</strong>
+                ${conflicts.slice(0,10).map(conflict => `
+                    <p>
+                        ${esc(conflict.a.name)} y ${esc(conflict.b.name)}
+                        · ${dayNames(conflict.days)}
+                    </p>
+                `).join("")}
+
+                ${conflicts.length > 10 ?
+                    `<p>Y ${conflicts.length - 10} más.</p>` : ""}
+            </div>
+        `);
+    }
+
+    const missingSleep = DAYS.map((name, day) => day)
+        .filter(day => !data.events.some(event =>
+            event.kind === "sleep" && event.days.includes(day)
+        ));
+
+    if (missingSleep.length) {
+        warnings.push(`
+            <div class="notice">
+                Falta configurar el inicio del sueño para:
+                ${dayNames(missingSleep)}.
+                Añádelo antes de usar el futuro planificador.
+            </div>
+        `);
+    }
+
+    $("scheduleWarnings").innerHTML = warnings.join("");
+
+    renderDayEvents();
+}
+
+/* ==========================================================
+   8. CREAR Y EDITAR HORARIOS
+   ========================================================== */
+
+let editingEventId = null;
+
+function setSelectedDays(days) {
+    $("eventDays").querySelectorAll("input").forEach(input => {
+        input.checked = days.includes(Number(input.value));
+    });
+}
+
+function selectedDays() {
+    return [...$("eventDays").querySelectorAll("input:checked")]
+        .map(input => Number(input.value));
+}
+
+function eventDraft() {
+    return {
+        id: editingEventId || "new",
+        name: $("eventName").value.trim(),
+        kind: $("eventKind").value,
+        start: $("eventStart").value,
+        end: $("eventEnd").value,
+        days: selectedDays(),
+        example: false
+    };
+}
+
+function updateEventPreview() {
+    const draft = eventDraft();
+
+    $("allowConflict").checked = false;
+
+    const valid = draft.start && draft.end && draft.start !== draft.end;
+
+    $("overnightInfo").hidden = !valid || draft.end >= draft.start;
+
+    if (!valid || !draft.days.length) {
+        $("conflictBox").hidden = true;
+        return;
+    }
+
+    const conflicts = conflictsFor(draft);
+
+    $("conflictBox").hidden = conflicts.length === 0;
+
+    $("conflictText").textContent = conflicts.length ?
+        "Coincide con: " + conflicts.map(conflict =>
+            conflict.event.name + " (" + dayNames(conflict.days) + ")"
+        ).join("; ") + "." : "";
+}
+
+function openEvent(id = null) {
+    const event = data.events.find(item => item.id === id);
+
+    if (id && !event) return;
+
+    editingEventId = event?.id || null;
+
+    $("eventForm").reset();
+
+    $("eventDialogTitle").textContent =
+        event ? "Editar horario" : "Nuevo horario";
+
+    $("eventName").value = event?.name || "";
+    $("eventKind").value = event?.kind || "fixed";
+    $("eventStart").value = event?.start || "16:00";
+    $("eventEnd").value = event?.end || "17:00";
+
+    setSelectedDays(event?.days || [currentDay()]);
+
+    $("deleteEvent").hidden = !event;
+
+    showError($("eventError"));
+    updateEventPreview();
+
+    $("eventDialog").showModal();
+    $("eventName").focus();
+}
+
+$("eventForm").addEventListener("submit", event => {
+    event.preventDefault();
+
+    const draft = eventDraft();
+
+    if (!editingEventId && data.events.length >= 500) {
+        showError($("eventError"), "Se ha alcanzado el límite de horarios.");
+        return;
+    }
+
+    if (!draft.name) {
+        showError($("eventError"), "Escribe un nombre.");
+        return;
+    }
+
+    if (!draft.days.length) {
+        showError($("eventError"), "Selecciona al menos un día.");
+        return;
+    }
+
+    if (draft.start === draft.end) {
+        showError(
+            $("eventError"),
+            "Las horas de inicio y fin no pueden ser iguales."
+        );
+
+        return;
+    }
+
+    const conflicts = conflictsFor(draft);
+
+    if (conflicts.length && !$("allowConflict").checked) {
+        showError(
+            $("eventError"),
+            "Revisa los horarios que coinciden antes de guardar."
+        );
+
+        return;
+    }
+
+    const editing = Boolean(editingEventId);
+
+    if (editing) {
+        data.events = data.events.map(item =>
+            item.id === editingEventId ? draft : item
+        );
+    } else {
+        draft.id = uid();
+        data.events.push(draft);
+    }
+
+    $("eventDialog").close();
+
+    changed(editing ? "Horario actualizado" : "Horario añadido");
+});
+
+$("deleteEvent").addEventListener("click", () => {
+    if (!confirm("¿Eliminar este horario de todos sus días?")) return;
+
+    data.events = data.events.filter(event => event.id !== editingEventId);
+
+    $("eventDialog").close();
+
+    changed("Horario eliminado");
+});
+
+$("eventStart").addEventListener("input", updateEventPreview);
+$("eventEnd").addEventListener("input", updateEventPreview);
+$("eventDays").addEventListener("change", updateEventPreview);
+$("dayPreview").addEventListener("change", renderDayEvents);
+
+/* ==========================================================
+   9. PANEL DE INICIO
+   ========================================================== */
+
+function statHTML(icon, value, label, color = "") {
+    return `
+        <article class="card stat ${color}">
+            <div class="stat-icon" aria-hidden="true">${icon}</div>
+
+            <div class="flexible wrap">
+                <strong>${esc(value)}</strong>
+                <small>${esc(label)}</small>
+            </div>
+        </article>
+    `;
+}
+
+function renderHome() {
+    const now = new Date();
+    const hour = now.getHours();
+
+    const greeting = hour < 6 ? "Buenas noches" :
+        hour < 14 ? "Buenos días" :
+        hour < 21 ? "Buenas tardes" :
+        "Buenas noches";
+
+    $("greeting").textContent = greeting +
+        (data.settings.userName ? ", " + data.settings.userName : "") + ".";
+
+    const dateText = now.toLocaleDateString("es-ES", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+    });
+
+    $("currentDate").textContent =
+        dateText.charAt(0).toUpperCase() + dateText.slice(1);
+
+    const pending = data.tasks.filter(task => !task.done).sort(taskSort);
+    const done = data.tasks.length - pending.length;
+
+    const percentage = data.tasks.length ?
+        Math.round(done * 100 / data.tasks.length) : 0;
+
+    const totalTime = pending.reduce(
+        (sum, task) => sum + adjustedMinutes(task), 0
+    );
+
+    $("progressRing").style.setProperty("--progress", percentage + "%");
+    $("progressPercent").textContent = percentage + "%";
+
+    if (!data.tasks.length) {
+        $("heroTitle").textContent = "Empecemos con calma.";
+        $("heroText").textContent =
+            "Añade tus tareas y organiza tu semana a tu ritmo.";
+    } else if (!pending.length) {
+        $("heroTitle").textContent = "Todo al día. ✦";
+        $("heroText").textContent =
+            "Has completado todas tus tareas. Disfruta de tu tiempo libre.";
+    } else {
+        $("heroTitle").textContent = "Un paso cada vez.";
+        $("heroText").textContent =
+            "Has completado " + done + " de " + data.tasks.length +
+            " tareas (" + percentage + " %). No necesitas hacerlo todo hoy.";
+    }
+
+    $("homeStats").innerHTML =
+        statHTML("☷", pending.length, "Pendientes") +
+        statHTML("◷", formatMinutes(totalTime), "Con margen", "orange") +
+        statHTML("✓", done, "Completadas", "green");
+
+    const warnings = [];
+
+    const late = pending.filter(isLate).length;
+    const withoutTime = pending.filter(task => !task.minutes).length;
+
+    if (late) {
+        warnings.push(`
+            <div class="notice">
+                <strong>${late} ${late === 1 ? "tarea atrasada" : "tareas atrasadas"}.</strong>
+                Puedes cambiar las fechas o revisar qué sigue siendo importante.
+            </div>
+        `);
+    }
+
+    if (withoutTime) {
+        warnings.push(`
+            <div class="notice">
+                Hay ${withoutTime} ${withoutTime === 1 ? "tarea" : "tareas"}
+                sin estimación. El tiempo total no las incluye.
+            </div>
+        `);
+    }
+
+    $("homeWarnings").innerHTML = warnings.join("");
+
+    $("upcomingTasks").innerHTML = pending.length ?
+        pending.slice(0,5).map(task => taskHTML(task, true)).join("") :
+        emptyState(
+            "✓",
+            "Sin tareas pendientes",
+            "Tómate un momento para ti.",
+            "new-task",
+            "Nueva tarea"
+        );
+
+    const segments = daySegments(currentDay());
+
+    $("todaySchedule").innerHTML = segments.length ?
+        segments.map(segmentHTML).join("") :
+        emptyState(
+            "☀",
+            "Hoy no hay horarios definidos",
+            "Añade tus obligaciones cuando quieras.",
+            "new-event",
+            "Añadir horario"
+        );
+}
+
+/* ==========================================================
+   10. AJUSTES
+   ========================================================== */
+
+function createSettingsFields() {
+    $("numericSettings").innerHTML = SETTINGS_FIELDS.map(
+        ([key, label, min, max]) => `
+            <label class="field">
+                ${esc(label)}
+                <input type="number" id="setting-${key}"
+                       min="${min}" max="${max}" step="1" required>
+            </label>
+        `
+    ).join("");
+}
+
+function fillSettings() {
+    const settings = data.settings;
+
+    $("userName").value = settings.userName;
+    $("theme").value = settings.theme;
+    $("preferred").value = settings.preferred;
+    $("strategy").value = settings.strategy;
+
+    for (const [key] of SETTINGS_FIELDS) {
+        $("setting-" + key).value = settings[key];
+    }
+
+    showError($("settingsError"));
+}
+
+function renderExampleInfo() {
+    const examples = [...data.tasks, ...data.events]
+        .filter(item => item.example).length;
+
+    $("exampleInfo").textContent = examples ?
+        "Quedan " + examples + " elementos de ejemplo. " +
+        "Los que hayas editado y guardado se conservarán." :
+        "Ya no quedan datos de demostración.";
+
+    $("deleteExamples").disabled = !examples;
+}
+
+$("settingsForm").addEventListener("submit", event => {
+    event.preventDefault();
+
+    const settings = {
+        userName: $("userName").value.trim(),
+        theme: $("theme").value,
+        preferred: $("preferred").value,
+        strategy: $("strategy").value
+    };
+
+    for (const [key] of SETTINGS_FIELDS) {
+        settings[key] = Number($("setting-" + key).value);
+    }
+
+    if (settings.maxPerBlock > settings.maxTasks) {
+        showError(
+            $("settingsError"),
+            "El máximo de tareas por bloque no puede superar el máximo diario."
+        );
+
+        return;
+    }
+
+    data.settings = settings;
+
+    showError($("settingsError"));
+
+    changed("Ajustes guardados");
+});
+
+/* ==========================================================
+   11. EXPORTAR, IMPORTAR Y BORRAR
+   ========================================================== */
+
+$("exportBtn").addEventListener("click", () => {
+    try {
+        const json = JSON.stringify(data, null, 2);
+
+        const file = new Blob([json], {
+            type: "application/json"
+        });
+
+        const url = URL.createObjectURL(file);
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = "not-today-" + localDate() + ".json";
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        setTimeout(() => URL.revokeObjectURL(url), 3000);
+
+        notify("Descarga de copia solicitada");
+    } catch {
+        notify("No se ha podido exportar el archivo");
+    }
+});
+
+$("importBtn").addEventListener("click", () => {
+    $("importFile").click();
+});
+
+$("importFile").addEventListener("change", async event => {
+    const file = event.target.files[0];
+
+    if (!file) return;
+
+    try {
+        if (file.size > 10 * 1024 * 1024) {
+            throw new Error("El archivo supera los 10 MB.");
+        }
+
+        const text = await file.text();
+        const imported = validateData(JSON.parse(text));
+
+        const approved = confirm(
+            "La copia contiene " + imported.tasks.length + " tareas y " +
+            imported.events.length + " horarios.\n\n" +
+            "¿Quieres sustituir tus datos actuales? " +
+            "Esta acción no combina las dos listas."
+        );
+
+        if (!approved) return;
+
+        data = imported;
+        corruptedStorage = false;
+
+        changed("Copia importada correctamente");
+        fillSettings();
+    } catch (error) {
+        alert(
+            "No se ha importado el archivo.\n\n" +
+            (error instanceof SyntaxError ?
+                "No contiene un JSON válido." : error.message)
+        );
+    } finally {
+        event.target.value = "";
+    }
+});
+
+$("deleteExamples").addEventListener("click", () => {
+    const approved = confirm(
+        "¿Eliminar las tareas y horarios de demostración no editados?\n\n" +
+        "Tus elementos personales se conservarán."
+    );
+
+    if (!approved) return;
+
+    data.tasks = data.tasks.filter(task => !task.example);
+    data.events = data.events.filter(event => !event.example);
+
+    changed("Ejemplos eliminados");
+});
+
+$("resetAll").addEventListener("click", () => {
+    const approved = confirm(
+        "Se eliminarán todas las tareas, horarios y ajustes. " +
+        "Esta acción no se puede deshacer.\n\n" +
+        "¿Has exportado una copia y quieres continuar?"
+    );
+
+    if (!approved) return;
+
+    data = emptyData();
+    corruptedStorage = false;
+
+    changed("Datos restablecidos");
+    fillSettings();
+});
+
+/* ==========================================================
+   12. ACCIONES GENERALES DE LA INTERFAZ
+   ========================================================== */
+
+document.addEventListener("click", event => {
+    const button = event.target.closest("button");
+
+    if (!button) return;
+
+    const { action, id, page, days } = button.dataset;
+
+    if (page) {
+        goTo(page);
+        return;
+    }
+
+    if (button.hasAttribute("data-close")) {
+        button.closest("dialog")?.close();
+        return;
+    }
+
+    if (days) {
+        const choices = {
+            weekdays: [0,1,2,3,4],
+            weekend: [5,6],
+            all: [0,1,2,3,4,5,6]
+        };
+
+        setSelectedDays(choices[days]);
+        updateEventPreview();
+
+        return;
+    }
+
+    switch (action) {
+        case "new-task":
+            openTask();
+            break;
+
+        case "edit-task":
+            openTask(id);
+            break;
+
+        case "toggle-task":
+            toggleTask(id);
+            break;
+
+        case "new-event":
+            openEvent();
+            break;
+
+        case "edit-event":
+            openEvent(id);
+            break;
+    }
+});
+
+/* ==========================================================
+   13. INICIALIZACIÓN
+   ========================================================== */
+
+function renderAll() {
+    applyTheme();
+    refreshCategories();
+    renderHome();
+    renderTasks();
+    renderSchedule();
+    renderExampleInfo();
+}
+
+function initialize() {
+    createSettingsFields();
+
+    $("eventDays").innerHTML = DAYS.map((name, index) => `
+        <label class="day" title="${name}">
+            <input type="checkbox" value="${index}" aria-label="${name}">
+            <span>${SHORT_DAYS[index]}</span>
+        </label>
+    `).join("");
+
+    $("dayPreview").innerHTML = DAYS.map((name, index) =>
+        `<option value="${index}">${name}</option>`
+    ).join("");
+
+    $("dayPreview").value = currentDay();
+
+    fillSettings();
+    renderAll();
+
+    document.querySelector('.nav-item[data-page="home"]')
+        .setAttribute("aria-current", "page");
+
+    if (firstLaunch) {
+        saveData();
+    } else if (!corruptedStorage && $("storageWarning").hidden) {
+        $("saveStatus").textContent = "✓ Datos locales cargados";
+    }
+}
+
+initialize();
+
+// Actualiza el día y el saludo si la aplicación permanece abierta.
+let lastDate = localDate();
+
+setInterval(() => {
+    const today = localDate();
+
+    if (today !== lastDate) {
+        lastDate = today;
+
+        $("dayPreview").value = currentDay();
+        renderAll();
+    } else if (activePage === "home" &&
+               !document.querySelector("dialog[open]")) {
+        renderHome();
+    }
+}, 60000);
+
+</script>
+</body>
+</html>
